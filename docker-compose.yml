@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:7
+    ports:
+      - '6379:6379'
+    volumes:
+      - dedup_redis_data:/data
+
+  mysql:
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD: secret
+      MYSQL_DATABASE: phash_db
+    ports:
+      - '3306:3306'
+    volumes:
+      - dedup_mysql_data:/var/lib/mysql
+
+volumes:
+  dedup_redis_data:
+  dedup_mysql_data:
